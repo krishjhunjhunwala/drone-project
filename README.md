@@ -527,6 +527,194 @@ https://www.instagram.com/jjwal_akrish/
 
 ---
 
-<h3 align="center">
-⭐ If you like this project, don't forget to star the repository ⭐
-</h3>
+## 🚁 Running With Mission Planner
+
+### Step 1: Install Mission Planner
+
+Download and install Mission Planner:
+
+```html
+https://missionplanner.org
+```
+
+---
+
+### Step 2: Launch ArduPilot SITL Simulation
+
+Open Mission Planner and start the simulator:
+
+```text
+SIMULATION
+      ↓
+Multirotor
+      ↓
+Quadcopter
+      ↓
+Start
+```
+
+Wait for the simulation environment to load completely.
+
+---
+
+### Step 3: Connect Mission Planner
+
+Select:
+
+```text
+Connection Type : TCP
+Port            : 5760
+```
+
+Click:
+
+```text
+CONNECT
+```
+
+---
+
+### Step 4: Wait For Complete Initialization ⚠️
+
+Do NOT start the Python controller immediately.
+
+Before running the code, verify:
+
+✅ Mission Planner is connected successfully
+
+✅ GPS data is available
+
+✅ HUD values are updating
+
+✅ MAVLink communication is stable
+
+✅ Vehicle status displays:
+
+```text
+Ready To Arm
+```
+
+or
+
+```text
+GPS: 3D Fix
+```
+
+✅ No critical red warning messages remain on the control screen
+
+---
+
+### Example
+
+❌ Do NOT run the Python code when:
+
+```text
+DISARMED
+EKF ERROR
+GPS INITIALIZING
+COMPASS NOT READY
+```
+
+These messages indicate the simulator is still initializing.
+
+Wait until initialization is complete.
+
+---
+
+### Step 5: Verify MAVLink Port
+
+The Python program connects using:
+
+```python
+SITL_ADDR = "127.0.0.1"
+SITL_PORT = 5762
+```
+
+Ensure the simulator is exposing:
+
+```text
+127.0.0.1:5762
+```
+
+for external MAVLink clients.
+
+---
+
+### Step 6: Start The Python Controller
+
+After all initialization checks pass:
+
+```bash
+python voice_gesture_qr_drone_controller.py
+```
+
+---
+
+### Step 7: Automatic Startup Sequence
+
+The system will automatically:
+
+```text
+Connect To MAVLink
+        ↓
+Wait For Heartbeat
+        ↓
+Switch To GUIDED Mode
+        ↓
+Arm Drone
+        ↓
+Takeoff
+        ↓
+Initialize Voice Control
+        ↓
+Wait For User Commands
+```
+
+---
+
+### Step 8: Verify Successful Connection
+
+Expected output:
+
+```text
+[DRONE] Connecting tcp:127.0.0.1:5762
+
+[DRONE] Connected
+
+Drone armed and ready for your commands.
+
+Voice control ready.
+
+===== VOICE DRONE CONTROLLER READY =====
+```
+
+---
+
+### Correct Workflow
+
+```text
+Install Mission Planner
+        ↓
+Launch SITL
+        ↓
+Connect Mission Planner
+        ↓
+Wait Until Ready To Arm
+        ↓
+Ensure No Critical Red Warnings
+        ↓
+Run Python Controller
+        ↓
+Automatic Takeoff
+        ↓
+Voice / Gesture / QR Control
+```
+
+⚠️ Starting the Python controller before Mission Planner has completed initialization may result in:
+
+* Heartbeat Timeout
+* GPS Errors
+* Arming Failures
+* GUIDED Mode Errors
+* MAVLink Connection Issues
+<h3 align="center"> ⭐ If you like this project, don't forget to star the repository ⭐ </h3>
