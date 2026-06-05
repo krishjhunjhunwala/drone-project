@@ -510,22 +510,7 @@ https://youtube.com/your-demo-video
 
 ---
 
-# 👨‍💻 Author
 
-### Krish Jhunjhunwala
-
-AI Enthusiast • Drone Developer • Software Engineer
-
-GitHub:
-https://github.com/krishjhunjhunwala
-
-LinkedIn:
-https://www.linkedin.com/in/krish-jhunjhunwala-69524b351/
-
-Instagram:
-https://www.instagram.com/jjwal_akrish/
-
----
 
 ## 🚁 Running With Mission Planner
 
@@ -717,4 +702,20 @@ Voice / Gesture / QR Control
 * Arming Failures
 * GUIDED Mode Errors
 * MAVLink Connection Issues
+# 👨‍💻 Author
+
+### Krish Jhunjhunwala
+
+AI Enthusiast • Drone Developer • Software Engineer
+
+GitHub:
+https://github.com/krishjhunjhunwala
+
+LinkedIn:
+https://www.linkedin.com/in/krish-jhunjhunwala-69524b351/
+
+Instagram:
+https://www.instagram.com/jjwal_akrish/
+
+---
 <h3 align="center"> ⭐ If you like this project, don't forget to star the repository ⭐ </h3>
